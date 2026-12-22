@@ -103,6 +103,11 @@ The settings file is located at `%LOCALAPPDATA%\WinCal\settings.json` and suppor
 - [Product and Development Plan](WinCal_产品与开发方案.md)
 - [Development Progress Log](PROGRESS.md)
 
+
+## Translation Note
+
+The English UI strings in this fork were translated from the original Chinese source with assistance from Grok 4.5 (xAI). All functional keys, identifiers, and encoding were left unchanged; the translation was reviewed and compiled by the fork maintainer.
+
 ## License
 
 MIT
