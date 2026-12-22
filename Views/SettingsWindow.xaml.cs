@@ -26,7 +26,7 @@ public partial class SettingsWindow : Window
     private bool _initialized = false;
     private readonly List<IcsUrlItem> _icsUrls = new();
 
-    private static readonly string[] FontSizeLabels = { "最小", "较小", "标准", "较大", "最大" };
+    private static readonly string[] FontSizeLabels = { "Smallest", "Smaller", "Standard", "Larger", "Largest" };
     private static readonly int[] IcsRefreshValues = { 10, 30, 60, 120 };
     private static readonly string[] SubscriptionColors = {
         "#FF6D00", "#0078D4", "#E91E63", "#00897B", "#7B1FA2", "#C62828", "#2E7D32", "#F57F17"
@@ -141,7 +141,7 @@ public partial class SettingsWindow : Window
 
         if (!url.StartsWith("http://") && !url.StartsWith("https://"))
         {
-            MessageBox.Show("请输入有效的 HTTP/HTTPS 链接", "提示",
+            MessageBox.Show("Please enter a valid HTTP/HTTPS URL", "Notice",
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -251,7 +251,7 @@ public partial class SettingsWindow : Window
     private void OnResetDefaults(object sender, RoutedEventArgs e)
     {
         var result = MessageBox.Show(
-            "确定恢复所有设置为默认值？", "恢复默认",
+            "Reset all settings to defaults?", "Reset to defaults",
             MessageBoxButton.OKCancel, MessageBoxImage.Question);
 
         if (result != MessageBoxResult.OK) return;
@@ -280,7 +280,7 @@ public partial class SettingsWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"设置开机自启动失败：{ex.Message}", "错误",
+            MessageBox.Show($"Failed to set launch at startup: {ex.Message}", "Error",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
@@ -302,7 +302,7 @@ public partial class SettingsWindow : Window
     private void OnExitApp(object sender, RoutedEventArgs e)
     {
         var result = MessageBox.Show(
-            "确定退出 miniCal？", "退出程序",
+            "Exit miniCal?", "Exit application",
             MessageBoxButton.OKCancel, MessageBoxImage.Question);
 
         if (result == MessageBoxResult.OK)

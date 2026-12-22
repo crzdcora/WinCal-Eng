@@ -30,7 +30,7 @@ public class IcsCalendarService : ICalendarService
     private readonly string _diskCachePath; // 磁盘缓存文件路径
     private bool _isBackgroundRefreshing;   // 防止重复后台刷新
 
-    public IcsCalendarService(string icsUrl, int refreshMinutes = 30, string calendarName = "ICS 订阅", string color = "#0078D4")
+    public IcsCalendarService(string icsUrl, int refreshMinutes = 30, string calendarName = "ICS Subscription", string color = "#0078D4")
     {
         _icsUrl = icsUrl ?? throw new ArgumentNullException(nameof(icsUrl));
         _refreshMinutes = refreshMinutes;
@@ -124,7 +124,7 @@ public class IcsCalendarService : ICalendarService
         var available = await IsAvailableAsync();
         return new List<CalendarAccountInfo>
         {
-            new("ICS 订阅", _calendarName, "ics-subscription", _color, available)
+            new("ICS Subscription", _calendarName, "ics-subscription", _color, available)
         };
     }
 
@@ -313,7 +313,7 @@ public class IcsCalendarService : ICalendarService
 
         var title = !string.IsNullOrWhiteSpace(icalEvent.Summary)
             ? icalEvent.Summary
-            : "(无标题)";
+            : "(No title)";
 
         var location = icalEvent.Location ?? "";
         var description = icalEvent.Description ?? "";

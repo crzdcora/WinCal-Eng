@@ -50,11 +50,11 @@ public partial class EventItem : UserControl
             if (startDate.Year != endDate.Year)
                 datePart = $"{startDate.Year}/{startDate.Month}/{startDate.Day}-{endDate.Year}/{endDate.Month}/{endDate.Day}";
             else
-                datePart = $"{startDate.Month}月{startDate.Day}日-{endDate.Month}月{endDate.Day}日";
+                datePart = $"{startDate.Month}/{startDate.Day}-{endDate.Month}/{endDate.Day}";
         }
         else
         {
-            datePart = $"{startDate.Month}月{startDate.Day}日";
+            datePart = $"{startDate.Month}/{startDate.Day}";
         }
         item.TitleText.Text = $"{evt.Title}({datePart})";
 

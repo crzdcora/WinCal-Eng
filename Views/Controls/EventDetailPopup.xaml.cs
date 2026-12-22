@@ -61,10 +61,10 @@ public partial class EventDetailPopup : Border
     /// </summary>
     private static string FormatDateAndTime(CalendarEvent evt)
     {
-        var dateStr = evt.StartTime.ToString("M月d日");
+        var dateStr = evt.StartTime.ToString("MMM d");
 
         if (evt.IsAllDay)
-            return $"{dateStr}  全天";
+            return $"{dateStr}  All day";
 
         var timeStr = EventListViewModel.FormatEventTime(evt);
         return $"{dateStr}  {timeStr}";

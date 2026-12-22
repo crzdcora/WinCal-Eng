@@ -64,11 +64,14 @@ public partial class DayCell : UserControl
 
         cell.DayText.FontWeight = day.IsToday ? FontWeights.Bold : FontWeights.Normal;
 
+//      Replace line below comments to bring the lunar calendar labels back
+
         // 农历
-        cell.LunarText.Text = day.LunarDate;
-        cell.LunarText.Visibility = string.IsNullOrEmpty(day.LunarDate)
-            ? Visibility.Collapsed
-            : Visibility.Visible;
+//        cell.LunarText.Text = day.LunarDate;
+//        cell.LunarText.Visibility = string.IsNullOrEmpty(day.LunarDate)
+//            ? Visibility.Collapsed
+//            : Visibility.Visible;
+        cell.LunarText.Visibility = Visibility.Collapsed;
 
         // 事件圆点 - 最多3个，按日历去重显示不同颜色
         if (day.HasEvents && day.Events.Count > 0)

@@ -36,7 +36,7 @@ public class MockCalendarService : ICalendarService
                     IsAllDay: isAllDay,
                     CalendarName: GetRandomCalendar(rng),
                     Color: MockColors[rng.Next(MockColors.Length)],
-                    Location: rng.Next(3) < 1 ? "会议室 A" : "",
+                    Location: rng.Next(3) < 1 ? "Meeting Room A" : "",
                     Description: ""
                 ));
             }
@@ -51,8 +51,8 @@ public class MockCalendarService : ICalendarService
     {
         return Task.FromResult(new List<CalendarAccountInfo>
         {
-            new("模拟账户", "工作日历", "mock-work", "#0078D4", true),
-            new("模拟账户", "个人日历", "mock-personal", "#4285F4", true),
+            new("Mock account", "Work calendar", "mock-work", "#0078D4", true),
+            new("Mock account", "Personal calendar", "mock-personal", "#4285F4", true),
         });
     }
 
@@ -67,8 +67,8 @@ public class MockCalendarService : ICalendarService
     {
         var titles = new[]
         {
-            "团队周会", "产品评审", "季度总结", "1:1 会议", "午餐",
-            "客户电话", "代码审查", "设计讨论", "项目排期", "培训"
+            "Team weekly", "Product review", "Quarterly review", "1:1 meeting", "Lunch",
+            "Client call", "Code review", "Design discussion", "Project planning", "Training"
         };
         return titles[rng.Next(titles.Length)];
     }

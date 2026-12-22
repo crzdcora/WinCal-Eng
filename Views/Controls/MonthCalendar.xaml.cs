@@ -54,8 +54,8 @@ public partial class MonthCalendar : UserControl
     public void UpdateWeekHeaders(int weekStartDay)
     {
         // 周一: 一二三四五六日, 周日: 日一二三四五六
-        string[] monStart = { "一", "二", "三", "四", "五", "六", "日" };
-        string[] sunStart = { "日", "一", "二", "三", "四", "五", "六" };
+        string[] monStart = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+        string[] sunStart = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
         var headers = weekStartDay == 1 ? monStart : sunStart;
 
         var textBlocks = new[] { H0, H1, H2, H3, H4, H5, H6 };

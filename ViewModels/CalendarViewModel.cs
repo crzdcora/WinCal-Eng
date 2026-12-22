@@ -208,7 +208,7 @@ public class CalendarViewModel : INotifyPropertyChanged
         }
         catch
         {
-            return $"订阅 {index + 1}";
+            return $"Subscription {index + 1}";
         }
     }
 
@@ -475,7 +475,7 @@ public class CalendarViewModel : INotifyPropertyChanged
 
     private void UpdateMonthDisplay()
     {
-        MonthDisplay = $"{Year}年{Month}月";
+        MonthDisplay = $"{new DateTime(Year, Month, 1):MMMM yyyy}";
     }
 
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)

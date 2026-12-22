@@ -67,13 +67,13 @@ public class EventListViewModel : INotifyPropertyChanged
 
         return diff switch
         {
-            0 => "今天",
-            1 => "明天",
-            2 => "后天",
-            -1 => "昨天",
+            0 => "Today",
+            1 => "Tomorrow",
+            2 => "Day after tomorrow",
+            -1 => "Yesterday",
             _ when diff > 0 && diff < 7 => CultureInfo.CurrentCulture.DateTimeFormat
                 .GetDayName(eventDate.DayOfWeek),
-            _ => eventDate.ToString("M月d日")
+            _ => eventDate.ToString("MMM d")
         };
     }
 
@@ -83,7 +83,7 @@ public class EventListViewModel : INotifyPropertyChanged
     public static string FormatEventTime(CalendarEvent evt)
     {
         if (evt.IsAllDay)
-            return "全天";
+            return "All day";
 
         var start = evt.StartTime;
         var end = evt.EndTime;
@@ -95,7 +95,7 @@ public class EventListViewModel : INotifyPropertyChanged
         }
 
         // 跨天
-        return $"{start:M月d日 HH:mm} - {end:M月d日 HH:mm}";
+        return $"{start:MMM d HH:mm} - {end:MMM d HH:mm}";
     }
 
     /// <summary>
@@ -103,7 +103,7 @@ public class EventListViewModel : INotifyPropertyChanged
     /// </summary>
     public static string FormatEventSummary(CalendarEvent evt)
     {
-        string time = evt.IsAllDay ? "全天" : evt.StartTime.ToString("HH:mm");
+        string time = evt.IsAllDay ? "All day" : evt.StartTime.ToString("HH:mm");
         return time;
     }
 

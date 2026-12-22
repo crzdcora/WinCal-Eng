@@ -35,7 +35,7 @@ public partial class App : Application
         _trayIcon.Icon = TrayIconGenerator.Generate(DateTime.Today.Day);
 
         // 更新托盘提示文本
-        _trayIcon.ToolTipText = $"miniCal - {DateTime.Now:yyyy年M月d日 dddd}";
+        _trayIcon.ToolTipText = $"miniCal - {DateTime.Now:MMM d, yyyy dddd}";
 
         // 应用保存的主题设置
         var settings = AppSettings.Load();
@@ -44,13 +44,13 @@ public partial class App : Application
         // 动态创建右键菜单
         var menu = new ContextMenu();
 
-        var settingsItem = new MenuItem { Header = "设置" };
+        var settingsItem = new MenuItem { Header = "Settings" };
         settingsItem.Click += (s, args) => OpenSettings();
         menu.Items.Add(settingsItem);
 
         menu.Items.Add(new Separator());
 
-        var exitItem = new MenuItem { Header = "退出" };
+        var exitItem = new MenuItem { Header = "Exit" };
         exitItem.Click += (s, args) => Shutdown();
         menu.Items.Add(exitItem);
 
@@ -95,7 +95,7 @@ public partial class App : Application
                 Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "wincal_error.log");
             System.IO.File.WriteAllText(logPath,
                 $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}]\n{ex}\n\n--- InnerException ---\n{ex.InnerException}");
-            MessageBox.Show($"错误已写入桌面 minical_error.log", "miniCal 错误",
+            MessageBox.Show($"Error written to desktop minical_error.log", "miniCal Error",
                 MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }

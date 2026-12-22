@@ -12,24 +12,24 @@ public static class LunarCalendarHelper
     // 农历月份名称
     private static readonly string[] _monthNames =
     {
-        "", "正月", "二月", "三月", "四月", "五月", "六月",
-        "七月", "八月", "九月", "十月", "冬月", "腊月"
+        "", "1st Month", "2nd Month", "3rd Month", "4th Month", "5th Month", "6th Month",
+        "7th Month", "8th Month", "9th Month", "10th Month", "11th Month", "12th Month"
     };
 
     // 农历日期名称
     private static readonly string[] _dayNames =
     {
-        "", "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
-        "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八", "十九", "二十",
-        "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十"
+        "", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th",
+        "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th",
+        "21st", "22nd", "23rd", "24th", "25th", "26th", "27th", "28th", "29th", "30th"
     };
 
     // 重要农历节日（月*100+日 -> 名称）
     private static readonly Dictionary<int, string> _festivals = new()
     {
-        { 101, "春节" }, { 115, "元宵节" }, { 505, "端午节" },
-        { 707, "七夕" }, { 815, "中秋节" }, { 909, "重阳节" },
-        { 1230, "除夕" }
+        { 101, "Spring Festival" }, { 115, "Lantern Festival" }, { 505, "Dragon Boat Festival" },
+        { 707, "Qixi Festival" }, { 815, "Mid-Autumn Festival" }, { 909, "Double Ninth Festival" },
+        { 1230, "New Year's Eve" }
     };
 
     /// <summary>
@@ -60,7 +60,7 @@ public static class LunarCalendarHelper
             // 初一显示月份名，其他显示日期名
             if (day == 1)
             {
-                string prefix = isLeapMonth ? "闰" : "";
+                string prefix = isLeapMonth ? "Leap " : "";
                 return prefix + _monthNames[normalMonth];
             }
 
