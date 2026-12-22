@@ -1,93 +1,93 @@
-# WinCal —— Windows 菜单栏日历
+# WinCal — Windows Menu Bar Calendar
 
-> 一款轻量、优雅的 Windows 11 任务栏日历工具，灵感来自 macOS 平台的 Itsycal。
-
----
-
-## 目录
-
-1. [产品概述](#1-产品概述)
-2. [功能规划](#2-功能规划)
-3. [技术选型](#3-技术选型)
-4. [项目结构](#4-项目结构)
-5. [核心模块设计](#5-核心模块设计)
-6. [UI 设计规范](#6-ui-设计规范)
-7. [开发阶段规划](#7-开发阶段规划)
-8. [发布方案](#8-发布方案)
-9. [代码量与工作量估算](#9-代码量与工作量估算)
-10. [依赖与环境](#10-依赖与环境)
+> A lightweight, elegant Windows 11 taskbar calendar tool, inspired by Itsycal on macOS.
 
 ---
 
-## 1. 产品概述
+## Table of Contents
 
-### 1.1 产品定位
-
-WinCal 是一款运行在 Windows 11 系统托盘区域的日历小工具。用户点击任务栏右侧的时间/日期区域，即可弹出一个轻量日历面板，同时展示近期日程事件，目标是填补 Windows 原生日历体验的空白。
-
-### 1.2 核心价值
-
-- **零打扰**：常驻托盘，不占用任务栏空间，不影响其他窗口
-- **一键直达**：单击即弹出日历，再次点击或失焦自动收起
-- **事件可见**：直接在日历面板展示近期事件，无需打开完整日历应用
-- **轻量原生**：Self-contained 单文件发布，25~40 MB，无需安装运行时
-
-### 1.3 目标用户
-
-- 需要频繁查看日期和日程的知识工作者
-- 不满意 Windows 原生日历体验的用户
-- 使用 Outlook / Windows 日历的用户
+1. [Product Overview](#1-product-overview)
+2. [Feature Planning](#2-feature-planning)
+3. [Technology Selection](#3-technology-selection)
+4. [Project Structure](#4-project-structure)
+5. [Core Module Design](#5-core-module-design)
+6. [UI Design Specification](#6-ui-design-specification)
+7. [Development Phase Plan](#7-development-phase-plan)
+8. [Release Plan](#8-release-plan)
+9. [Code Size and Effort Estimate](#9-code-size-and-effort-estimate)
+10. [Dependencies and Environment](#10-dependencies-and-environment)
 
 ---
 
-## 2. 功能规划
+## 1. Product Overview
 
-### 2.1 MVP 功能（第一版必须实现）
+### 1.1 Product Positioning
 
-| 功能 | 描述 |
+WinCal is a calendar widget that runs in the Windows 11 system tray. When the user clicks the time/date area on the right side of the taskbar, a lightweight calendar panel pops up showing upcoming schedule events, aiming to fill the gap left by the Windows native calendar experience.
+
+### 1.2 Core Value
+
+- **Zero intrusion**: lives in the tray, takes no taskbar space, does not affect other windows
+- **One-click access**: a single click pops up the calendar; clicking again or losing focus collapses it
+- **Events visible**: shows upcoming events directly in the calendar panel, no need to open a full calendar app
+- **Lightweight and native**: Self-contained single-file release, 25–40 MB, no runtime installation required
+
+### 1.3 Target Users
+
+- Knowledge workers who frequently check dates and schedules
+- Users dissatisfied with the Windows native calendar experience
+- Users of Outlook / Windows Calendar
+
+---
+
+## 2. Feature Planning
+
+### 2.1 MVP Features (must be implemented in the first version)
+
+| Feature | Description |
 |------|------|
-| 系统托盘图标 | 显示当前日期时间星期作为托盘图标 |
-| 日历弹出面板 | 点击托盘图标弹出月历视图 |
-| 月历导航 | 支持上一月 / 下一月切换 |
-| 今日高亮 | 当天日期特殊标注 |
-| 事件点标记 | 有事件的日期底部显示小圆点 |
-| 近期事件列表 | 面板下方列出未来 N 天的事件，可设置 |
-| 面板自动定位 | 弹出窗口贴近任务栏右下角，不超出屏幕边界 |
-| 失焦自动关闭 | 点击面板外区域自动收起 |
-| 开机自启动 | 写入注册表实现开机启动，可设置 |
+| System tray icon | Shows the current date/time/weekday as the tray icon |
+| Calendar popup panel | Clicking the tray icon pops up the month calendar view |
+| Month navigation | Supports previous / next month switching |
+| Today highlight | Today's date specially marked |
+| Event dot marker | A small dot at the bottom of dates that have events |
+| Upcoming events list | Lists events for the next N days below the panel, configurable |
+| Panel auto-positioning | The popup sits near the bottom-right of the taskbar, not exceeding screen bounds |
+| Auto-close on focus loss | Clicking outside the panel collapses it automatically |
+| Launch at startup | Writes to the registry to start on boot, configurable |
 
-### 2.2 进阶功能
+### 2.2 Advanced Features
 
-| 功能 | 优先级 |
+| Feature | Priority |
 |------|--------|
-| 接入 Windows 日历 API | 高 |
-| 接入 Outlook 日历 | 高 |
-| 深色 / 浅色主题自动跟随系统 | 高 |
-| 事件点击跳转对应日历应用 | 高 |
-| 自定义周起始日（周日/周一） | 高 |
-| 自适应系统缩放DPI | 高 |
-| 农历显示 | 高 |
+| Integrate the Windows Calendar API | High |
+| Integrate Outlook calendar | High |
+| Dark / light theme auto-follows the system | High |
+| Click an event to jump to the corresponding calendar app | High |
+| Custom week start day (Sunday / Monday) | High |
+| Adaptive system DPI scaling | High |
+| Lunar calendar display | High |
 
-暂时不做
-| 多显示器支持 | 低 |
+Not doing for now
+| Multi-monitor support | Low |
 
 ---
 
-## 3. 技术选型
+## 3. Technology Selection
 
-### 3.1 核心技术栈
+### 3.1 Core Tech Stack
 
-| 层次 | 技术 | 选择理由 |
+| Layer | Technology | Rationale |
 |------|------|---------|
-| 语言 | C# 12 | 类型安全，Windows API 支持最完整 |
-| UI 框架 | WPF (.NET 8) | 矢量渲染，支持自定义控件，动画能力强 |
-| 系统托盘 | Hardcodet.NotifyIcon.Wpf | WPF 原生 NotifyIcon 功能受限，此库弥补缺口 |
-| 日历数据 | Windows.ApplicationModel.Appointments (via CsWinRT) | 读取系统日历，支持 Outlook / iCloud 等账户；CsWinRT 比 WindowsAppSDK 轻量 10+ MB |
-| 农历计算 | System.Globalization.ChineseLunisolarCalendar | .NET 内置，无需额外依赖 |
-| 发布方式 | Self-contained + SingleFile + Trim | 单文件，无需安装运行时，体积 25~40 MB |
-| IDE | Visual Studio 2022 / VS Code + C# Dev Kit | 均可，VS2022 调试体验更佳 |
+| Language | C# 12 | Type-safe, most complete Windows API support |
+| UI framework | WPF (.NET 8) | Vector rendering, custom control support, strong animation |
+| System tray | Hardcodet.NotifyIcon.Wpf | WPF's native NotifyIcon is limited; this library fills the gap |
+| Calendar data | Windows.ApplicationModel.Appointments (via CsWinRT) | Reads the system calendar, supports Outlook / iCloud accounts; CsWinRT is 10+ MB lighter than WindowsAppSDK |
+| Lunar calendar | System.Globalization.ChineseLunisolarCalendar | Built into .NET, no extra dependency |
+| Release method | Self-contained + SingleFile + Trim | Single file, no runtime install, 25–40 MB |
+| IDE | Visual Studio 2022 / VS Code + C# Dev Kit | Either works; VS2022 has the better debugging experience |
 
-### 3.2 关键 NuGet 包
+### 3.2 Key NuGet Packages
 
 ```xml
 <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="2.0.1" />
@@ -95,104 +95,104 @@ WinCal 是一款运行在 Windows 11 系统托盘区域的日历小工具。用�
 <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.1.1" />
 ```
 
-> **为什么用 CsWinRT 而非 WindowsAppSDK？**
-> - WindowsAppSDK 包含大量运行时组件（WinUI、Bootstrap、Deployment 等），打包后增加 **10~20 MB**
-> - CsWinRT 仅提供 WinRT 类型投影层，本应用只需要 `AppointmentManager` API，用 CsWinRT 足够
-> - CsWinRT 与 Trim 兼容性更好，经过 `TrimMode=partial` 裁剪后仅增加 **1~3 MB**
+> **Why CsWinRT instead of WindowsAppSDK?**
+> - WindowsAppSDK bundles many runtime components (WinUI, Bootstrap, Deployment, etc.), adding **10–20 MB** to the package
+> - CsWinRT only provides the WinRT type projection layer; this app only needs the `AppointmentManager` API, so CsWinRT is enough
+> - CsWinRT has better Trim compatibility; after `TrimMode=partial` trimming it adds only **1–3 MB**
 
-### 3.3 发布配置（.csproj）
+### 3.3 Publish Configuration (.csproj)
 
 ```xml
 <PropertyGroup>
   <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
   <UseWPF>true</UseWPF>
   <UseWinRT>true</UseWinRT>
-  <WindowsPackageType>None</WindowsPackageType>  <!-- 非打包 Win32 应用 -->
+  <WindowsPackageType>None</WindowsPackageType>  <!-- Non-packaged Win32 app -->
   <PublishSingleFile>true</PublishSingleFile>
   <SelfContained>true</SelfContained>
   <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   <PublishTrimmed>true</PublishTrimmed>
-  <TrimMode>partial</TrimMode>  <!-- WPF 不支持完整 Trim，用 partial -->
+  <TrimMode>partial</TrimMode>  <!-- WPF does not support full Trim; use partial -->
   <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
 </PropertyGroup>
 
 <ItemGroup>
-  <!-- 保留 WinRT 运行时类型，防止 Trim 误裁 -->
+  <!-- Keep WinRT runtime types to prevent Trim from over-trimming -->
   <TrimmerRootAssembly Include="WinRT.Runtime" />
 </ItemGroup>
 ```
 
-> **关键说明**：
-> - `TargetFramework` 使用 `net8.0-windows10.0.19041.0`（Windows 10 1903 对应的 SDK 版本），这样 CsWinRT 可以直接投影 WinRT API
-> - `WindowsPackageType=None` 标识为非打包 Win32 应用，避免 MSIX 相关依赖
-> - `UseWinRT=true` 启用 WinRT 类型投影
-> - `TrimmerRootAssembly` 防止 Trim 误裁 WinRT 运行时类型
-> - 预期打包体积 **25~40 MB**（比 WindowsAppSDK 方案减少 10~20 MB）
+> **Key notes**:
+> - `TargetFramework` uses `net8.0-windows10.0.19041.0` (the SDK version corresponding to Windows 10 1903), so CsWinRT can project WinRT APIs directly
+> - `WindowsPackageType=None` marks a non-packaged Win32 app, avoiding MSIX-related dependencies
+> - `UseWinRT=true` enables WinRT type projection
+> - `TrimmerRootAssembly` prevents Trim from over-trimming WinRT runtime types
+> - Expected package size **25–40 MB** (10–20 MB smaller than the WindowsAppSDK approach)
 
 ---
 
-## 4. 项目结构
+## 4. Project Structure
 
 ```
 WinCal/
 ├── WinCal.csproj
-├── App.xaml                        # 应用入口，注册托盘图标资源
+├── App.xaml                        # Application entry, registers tray icon resources
 ├── App.xaml.cs
 │
-├── Core/                           # 业务逻辑层
+├── Core/                           # Business logic layer
 │   ├── Models/
-│   │   ├── CalendarEvent.cs        # 事件数据模型
-│   │   └── CalendarDay.cs          # 单天数据模型（日期 + 是否有事件）
+│   │   ├── CalendarEvent.cs        # Event data model
+│   │   └── CalendarDay.cs          # Single-day data model (date + has events)
 │   ├── Services/
-│   │   ├── ICalendarService.cs     # 日历服务接口
-│   │   ├── WindowsCalendarService.cs  # 接入 Windows 日历 API
-│   │   └── MockCalendarService.cs  # 开发阶段用的模拟数据
+│   │   ├── ICalendarService.cs     # Calendar service interface
+│   │   ├── WindowsCalendarService.cs  # Integrates the Windows Calendar API
+│   │   └── MockCalendarService.cs  # Mock data for development
 │   └── Helpers/
-│       ├── WindowPositionHelper.cs # 计算弹出窗口位置（DPI 感知）
-│       ├── StartupHelper.cs        # 注册表开机自启
-│       ├── TrayIconGenerator.cs    # 动态生成带日期数字的托盘图标
-│       └── LunarCalendarHelper.cs  # 农历计算
+│       ├── WindowPositionHelper.cs # Computes popup window position (DPI aware)
+│       ├── StartupHelper.cs        # Registry launch-at-startup
+│       ├── TrayIconGenerator.cs    # Dynamically generates tray icon with date number
+│       └── LunarCalendarHelper.cs  # Lunar calendar calculation
 │
-├── ViewModels/                     # MVVM ViewModel 层
-│   ├── CalendarViewModel.cs        # 主日历逻辑（月份、选中日期）
-│   └── EventListViewModel.cs       # 事件列表逻辑
+├── ViewModels/                     # MVVM ViewModel layer
+│   ├── CalendarViewModel.cs        # Main calendar logic (month, selected date)
+│   └── EventListViewModel.cs       # Event list logic
 │
-├── Views/                          # UI 层
-│   ├── PopupWindow.xaml            # 弹出日历窗口
+├── Views/                          # UI layer
+│   ├── PopupWindow.xaml            # Calendar popup window
 │   ├── PopupWindow.xaml.cs
 │   ├── Controls/
-│   │   ├── MonthCalendar.xaml      # 月历控件
+│   │   ├── MonthCalendar.xaml      # Month calendar control
 │   │   ├── MonthCalendar.xaml.cs
-│   │   ├── DayCell.xaml            # 单天格子控件
+│   │   ├── DayCell.xaml            # Single-day cell control
 │   │   ├── DayCell.xaml.cs
-│   │   ├── EventItem.xaml          # 单条事件控件
+│   │   ├── EventItem.xaml          # Single event item control
 │   │   ├── EventItem.xaml.cs
-│   │   ├── EventDetailPopup.xaml   # 事件悬停详情浮层
+│   │   ├── EventDetailPopup.xaml   # Event hover detail overlay
 │   │   └── EventDetailPopup.xaml.cs
 │   └── Themes/
-│       ├── Light.xaml              # 浅色主题资源
-│       └── Dark.xaml               # 深色主题资源
+│       ├── Light.xaml              # Light theme resources
+│       └── Dark.xaml               # Dark theme resources
 │
 ├── Assets/
-│   └── Fonts/                      # 可选：自定义字体
+│   └── Fonts/                      # Optional: custom fonts
 │
-├── Tests/                          # 单元测试
+├── Tests/                          # Unit tests
 │   └── WinCal.Tests.csproj
 │       ├── LunarCalendarHelperTests.cs
 │       ├── CalendarViewModelTests.cs
 │       └── WindowPositionHelperTests.cs
 │
-└── publish.bat                     # 一键发布脚本
+└── publish.bat                     # One-click publish script
 ```
 
 ---
 
-## 5. 核心模块设计
+## 5. Core Module Design
 
-### 5.1 系统托盘与弹窗触发
+### 5.1 System Tray and Popup Triggering
 
 ```csharp
-// App.xaml.cs - 托盘图标初始化
+// App.xaml.cs - tray icon initialization
 public partial class App : Application
 {
     private TaskbarIcon _trayIcon;
@@ -206,7 +206,7 @@ public partial class App : Application
         _trayIcon = (TaskbarIcon)FindResource("TrayIcon");
         _trayIcon.LeftClickCommand = new RelayCommand(TogglePopup);
 
-        // 动态生成带今日日期数字的图标（支持 DPI 缩放）
+        // Dynamically generate an icon with today's date number (DPI scaling supported)
         _trayIcon.Icon = TrayIconGenerator.Generate(DateTime.Today.Day);
     }
 
@@ -227,7 +227,7 @@ public partial class App : Application
 }
 ```
 
-### 5.2 弹出窗口定位（贴近任务栏，DPI 感知）
+### 5.2 Popup Window Positioning (near the taskbar, DPI aware)
 
 ```csharp
 // Helpers/WindowPositionHelper.cs
@@ -235,11 +235,11 @@ public static class WindowPositionHelper
 {
     public static void PositionNearTaskbar(Window window)
     {
-        // WPF 的 SystemParameters.WorkArea 已自动处理 DPI 缩放
-        // 返回的是 WPF 逻辑像素单位，无需手动转换
+        // WPF's SystemParameters.WorkArea already handles DPI scaling
+        // It returns WPF logical pixel units, no manual conversion needed
         var screen = SystemParameters.WorkArea;
 
-        // 检测任务栏位置（通过比较 WorkArea 和屏幕尺寸推断）
+        // Detect taskbar position (inferred by comparing WorkArea with screen size)
         bool taskbarOnTop = screen.Top > 0;
         bool taskbarOnRight = screen.Right < SystemParameters.PrimaryScreenWidth;
         bool taskbarOnLeft = screen.Left > 0;
@@ -262,20 +262,20 @@ public static class WindowPositionHelper
                 : screen.Left + margin;
         }
 
-        // 确保窗口不超出屏幕边界
+        // Ensure the window does not exceed screen bounds
         window.Left = Math.Max(screen.Left, Math.Min(window.Left, screen.Right - window.Width));
         window.Top = Math.Max(screen.Top, Math.Min(window.Top, screen.Bottom - window.Height));
     }
 }
 ```
 
-> **DPI 处理说明**：
-> - WPF 应用默认是 DPI 感知的（Per-Monitor DPI Aware V2）
-> - `SystemParameters.WorkArea` 返回的是当前显示器的工作区（逻辑像素），已自动缩放
-> - 托盘图标所在显示器由系统决定，大多数情况为主显示器
-> - 如需支持多显示器精确定位，可后续通过 `Screen` API 扩展
+> **DPI handling notes**:
+> - WPF applications are DPI aware by default (Per-Monitor DPI Aware V2)
+> - `SystemParameters.WorkArea` returns the current monitor's work area (logical pixels), already scaled
+> - The monitor containing the tray icon is decided by the system, usually the primary monitor
+> - For precise multi-monitor positioning, extend later via the `Screen` API
 
-### 5.3 日历数据模型
+### 5.3 Calendar Data Models
 
 ```csharp
 // Models/CalendarEvent.cs
@@ -285,9 +285,9 @@ public record CalendarEvent(
     DateTime EndTime,
     bool IsAllDay,
     string CalendarName,
-    string Color,          // 事件来源日历的颜色，用于左侧色条
-    string? Location,      // 事件地点
-    string? Description    // 事件详细描述
+    string Color,          // Color of the source calendar, used for the left color bar
+    string? Location,      // Event location
+    string? Description    // Event detailed description
 );
 
 // Models/CalendarDay.cs
@@ -296,12 +296,12 @@ public record CalendarDay(
     bool IsCurrentMonth,
     bool IsToday,
     bool HasEvents,
-    string LunarDate,              // 农历显示文本，如 "初五"、"春节"
+    string LunarDate,              // Lunar display text, e.g. "初五", "春节"
     List<CalendarEvent> Events
 );
 ```
 
-### 5.4 Windows 日历服务（含错误处理）
+### 5.4 Windows Calendar Service (with error handling)
 
 ```csharp
 // Services/WindowsCalendarService.cs
@@ -316,14 +316,14 @@ public class WindowsCalendarService : ICalendarService
 
             if (store == null)
             {
-                // 用户拒绝权限或系统不支持
+                // User denied permission or the system does not support it
                 return new List<CalendarEvent>();
             }
 
             var options = new FindAppointmentsOptions
             {
                 MaxCount = 100,
-                CalendarIds = { }  // 空表示所有日历
+                CalendarIds = { }  // Empty means all calendars
             };
 
             var appointments = await store.FindAppointmentsAsync(
@@ -342,13 +342,13 @@ public class WindowsCalendarService : ICalendarService
         }
         catch (UnauthorizedAccessException)
         {
-            // 用户拒绝日历访问权限
+            // User denied calendar access permission
             System.Diagnostics.Debug.WriteLine("Calendar permission denied.");
             return new List<CalendarEvent>();
         }
         catch (Exception ex)
         {
-            // API 调用失败（服务不可用、账户问题等），不阻塞 UI
+            // API call failed (service unavailable, account issue, etc.), do not block the UI
             System.Diagnostics.Debug.WriteLine($"Calendar API error: {ex.Message}");
             return new List<CalendarEvent>();
         }
@@ -356,24 +356,24 @@ public class WindowsCalendarService : ICalendarService
 }
 ```
 
-> **非打包 Win32 应用注意事项**：
-> - 首次调用 `AppointmentManager.RequestStoreAsync` 时，系统会弹出权限请求对话框
-> - 用户授权后，后续调用不再弹窗；如用户拒绝，`store` 返回 `null`
-> - 权限可通过 Windows 设置 → 隐私 → 日历 重新开启
-> - 在极少数旧版本 Windows 10 上，此 API 可能不可用，需在调用前检查系统版本
+> **Notes for non-packaged Win32 apps**:
+> - On the first call to `AppointmentManager.RequestStoreAsync`, the system shows a permission prompt
+> - After the user authorizes, subsequent calls do not prompt; if the user denies, `store` returns `null`
+> - Permission can be re-enabled via Windows Settings → Privacy → Calendar
+> - On a small number of older Windows 10 versions this API may be unavailable; check the OS version before calling
 
-### 5.5 失焦自动关闭
+### 5.5 Auto-Close on Focus Loss
 
 ```csharp
 // PopupWindow.xaml.cs
 protected override void OnDeactivated(EventArgs e)
 {
     base.OnDeactivated(e);
-    Hide(); // 失去焦点立即隐藏
+    Hide(); // Hide immediately on focus loss
 }
 ```
 
-### 5.6 开机自启动
+### 5.6 Launch at Startup
 
 ```csharp
 // Helpers/StartupHelper.cs
@@ -404,9 +404,9 @@ public static class StartupHelper
 }
 ```
 
-### 5.7 农历支持
+### 5.7 Lunar Calendar Support
 
-使用 .NET 内置的 `System.Globalization.ChineseLunisolarCalendar`，无需外部依赖：
+Uses the built-in .NET `System.Globalization.ChineseLunisolarCalendar`, no external dependency:
 
 ```csharp
 // Helpers/LunarCalendarHelper.cs
@@ -424,8 +424,9 @@ public static class LunarCalendarHelper
           "廿一", "廿二", "廿三", "廿四", "廿五", "廿六", "廿七", "廿八", "廿九", "三十" };
 
     /// <summary>
-    /// 获取指定日期的农历显示文本。
-    /// 优先显示重要农历节日名，其次显示"初一"时返回月名，其余返回日名。
+    /// Gets the lunar display text for the specified date.
+    /// Prefers important lunar festival names; on the first day of the month returns the month name;
+    /// otherwise returns the day name.
     /// </summary>
     public static string GetLunarDateText(DateTime date)
     {
@@ -436,7 +437,7 @@ public static class LunarCalendarHelper
             int day = _calendar.GetDayOfMonth(date);
             int leapMonth = _calendar.GetLeapMonth(year);
 
-            // 处理闰月：闰月后面的月份数字需减 1
+            // Handle leap months: month numbers after the leap month must be decremented by 1
             bool isLeapMonth = false;
             if (leapMonth > 0)
             {
@@ -444,11 +445,11 @@ public static class LunarCalendarHelper
                 if (month >= leapMonth) month--;
             }
 
-            // 初一显示月名（如 "正月"、"闰六月"）
+            // First day of the month shows the month name (e.g. "正月", "闰六月")
             if (day == 1)
                 return (isLeapMonth ? "闰" : "") + LunarMonthNames[month - 1];
 
-            // 其他日期显示日名（如 "十五"、"廿三"）
+            // Other dates show the day name (e.g. "十五", "廿三")
             return LunarDayNames[day - 1];
         }
         catch
@@ -459,60 +460,60 @@ public static class LunarCalendarHelper
 }
 ```
 
-> **农历显示策略**：
-> - 日历格子中在公历日期下方用小字显示农历日（如 "初五"）
-> - 每月初一显示月名（如 "正月"），便于快速识别农历月份
-> - 重要农历节日（春节、元宵、端午、中秋等）可额外标注，通过内置节日映射表实现
-> - 农历文本使用 `TextSecondaryColor`，字号 9px，不干扰主要信息
+> **Lunar display strategy**:
+> - In the calendar cell, show the lunar day in small text below the Gregorian date (e.g. "初五")
+> - On the first day of each month show the month name (e.g. "正月"), making lunar months easy to identify
+> - Important lunar festivals (Spring Festival, Lantern Festival, Dragon Boat Festival, Mid-Autumn Festival, etc.) can be additionally marked via a built-in festival mapping table
+> - Lunar text uses `TextSecondaryColor`, 9 px, so it does not interfere with the primary information
 
-### 5.8 错误处理策略
+### 5.8 Error Handling Strategy
 
-| 场景 | 处理方式 | 用户感知 |
+| Scenario | Handling | User perception |
 |------|---------|---------|
-| 日历权限被拒绝 | 返回空事件列表，面板正常显示但无事件 | 事件区域显示"点击此处授权日历访问"，点击打开系统设置 |
-| 日历 API 不可用（旧系统） | `AppointmentManager` 调用失败，catch 后降级 | 面板正常显示日历，无事件数据 |
-| 日历服务异常 | catch 异常，返回空列表 | 事件区域显示"暂无事件" |
-| 网络相关（Exchange 账户同步） | 不影响本地缓存数据的展示 | 无额外提示，事件列表可能不完整 |
-| 系统版本不支持 | 启动时检查 `Environment.OSVersion` | 弹窗提示最低系统要求 |
+| Calendar permission denied | Return an empty event list; panel displays normally with no events | Event area shows "Click here to grant calendar access"; clicking opens system settings |
+| Calendar API unavailable (old OS) | `AppointmentManager` call fails, caught and degraded | Panel displays the calendar normally, no event data |
+| Calendar service exception | Catch the exception, return an empty list | Event area shows "No events" |
+| Network-related (Exchange account sync) | Does not affect display of locally cached data | No extra prompt; event list may be incomplete |
+| OS version unsupported | Check `Environment.OSVersion` at startup | Popup message stating the minimum OS requirement |
 
 ```csharp
 // Services/ICalendarService.cs
 public interface ICalendarService
 {
     Task<List<CalendarEvent>> GetEventsAsync(DateTime start, DateTime end);
-    Task<bool> IsAvailableAsync();  // 检查服务是否可用
+    Task<bool> IsAvailableAsync();  // Check whether the service is available
 }
 ```
 
 ---
 
-## 6. UI 设计规范
+## 6. UI Design Specification
 
-### 6.1 弹出面板尺寸
+### 6.1 Popup Panel Dimensions
 
-| 元素 | 规格 |
+| Element | Specification |
 |------|------|
-| 面板总宽度 | 320 px（逻辑像素） |
-| 面板最大高度 | 480 px（超出后事件列表滚动） |
-| 圆角半径 | 12 px（与 Win11 系统风格一致） |
-| 面板阴影 | DropShadow, BlurRadius=20, Opacity=0.3 |
-| 日历格子高度 | 38 px（含公历日期 + 农历小字） |
-| 农历文字 | 9 px，使用 TextSecondaryColor |
+| Total panel width | 320 px (logical pixels) |
+| Max panel height | 480 px (event list scrolls beyond) |
+| Corner radius | 12 px (consistent with Win11 system style) |
+| Panel shadow | DropShadow, BlurRadius=20, Opacity=0.3 |
+| Calendar cell height | 38 px (includes Gregorian date + small lunar text) |
+| Lunar text | 9 px, using TextSecondaryColor |
 
-> **DPI 缩放说明**：
-> - 以上尺寸均为逻辑像素，WPF 会自动按系统 DPI 缩放
-> - 在 150% 缩放下，面板物理宽度为 480px，视觉效果与 100% 下的 320px 一致
-> - 托盘图标需生成多分辨率版本（16×16 @100%、24×24 @150%、32×32 @200%），使用 `RenderTargetBitmap` 动态渲染时自动处理
+> **DPI scaling notes**:
+> - The dimensions above are logical pixels; WPF scales automatically with system DPI
+> - At 150% scaling, the panel's physical width is 480 px, visually identical to 320 px at 100%
+> - The tray icon needs multi-resolution versions (16×16 @100%, 24×24 @150%, 32×32 @200%); when rendered dynamically with `RenderTargetBitmap` this is handled automatically
 
-### 6.2 颜色规范（跟随系统主题）
+### 6.2 Color Specification (follows the system theme)
 
 ```xml
 <!-- Light.xaml -->
 <Color x:Key="BackgroundColor">#FFFFFFFF</Color>
-<Color x:Key="TodayAccentColor">#FF0078D4</Color>   <!-- Win11 蓝 -->
+<Color x:Key="TodayAccentColor">#FF0078D4</Color>   <!-- Win11 blue -->
 <Color x:Key="TextPrimaryColor">#FF1A1A1A</Color>
 <Color x:Key="TextSecondaryColor">#FF767676</Color>
-<Color x:Key="TextTertiaryColor">#FF999999</Color>  <!-- 农历等辅助文本 -->
+<Color x:Key="TextTertiaryColor">#FF999999</Color>  <!-- Auxiliary text such as lunar dates -->
 <Color x:Key="SeparatorColor">#FFE5E5E5</Color>
 <Color x:Key="HoverColor">#FFF3F3F3</Color>
 
@@ -526,109 +527,110 @@ public interface ICalendarService
 <Color x:Key="HoverColor">#FF383838</Color>
 ```
 
-### 6.3 日历格子布局（XAML 示意）
+### 6.3 Calendar Cell Layout (XAML sketch)
 
 ```
 ┌─────────────────────────────────┐
-│  < 2025年5月 >              [×] │  ← 月份导航栏，高度 40px
+│  < May 2025 >               [×] │  ← Month navigation bar, height 40px
 ├─────────────────────────────────┤
-│  日  一  二  三  四  五  六      │  ← 星期头，高度 28px
+│  Sun Mon Tue Wed Thu Fri Sat    │  ← Weekday header, height 28px
 ├─────────────────────────────────┤
-│  28  29  30   1   2   3   4    │  ← 公历日期，居中
-│  初二 初三 初四 初五 初六 初七 初八│  ← 农历，9px 小字，灰色
-│   5   6   7  [8]  9  10  11    │  ← [8] = 今日，蓝色圆形高亮
+│  28  29  30   1   2   3   4    │  ← Gregorian date, centered
+│  初二 初三 初四 初五 初六 初七 初八│  ← Lunar, 9px small gray text
+│   5   6   7  [8]  9  10  11    │  ← [8] = today, blue circle highlight
 │  初九 初十 十一 十二 十三 十四 十五│
 │  12  13  14  15  16  17  18    │
 │  十六 十七 十八 十九 二十 廿一 廿二│
 │  19  20  21  22  23  24  25    │
 │  廿三 廿四 廿五 廿六 廿七 廿八 廿九│
 │  26  27  28  29  30  31   1    │
-│  三十 正月 初二 初三 初四 初五 初六│  ← "正月" = 月初显示月名
-│       ●               ●        │  ← 事件点，有事件的日期底部
+│  三十 正月 初二 初三 初四 初五 初六│  ← "正月" = month name shown on the 1st
+│       ●               ●        │  ← Event dots at the bottom of dates with events
 ├─────────────────────────────────┤
-│  近期事件                        │  ← 分隔线
-│  ▎ 今天  团队周会          10:00 │
-│  ▎ 明天  产品评审          14:00 │
-│  ▎ 周五  季度总结          全天  │
+│  Upcoming events                 │  ← Divider
+│  ▎ Today  Team weekly meeting  10:00 │
+│  ▎ Tomorrow  Product review    14:00 │
+│  ▎ Friday  Quarterly summary   All day │
 └─────────────────────────────────┘
 ```
 
-### 6.4 事件悬停详情浮层
+### 6.4 Event Hover Detail Overlay
 
-鼠标 hover 某条事件时，在该事件条目左侧弹出详情浮层：
+When the mouse hovers over an event, a detail overlay appears to the left of the event item:
 
 ```
 ┌──────────────────────┐
-│  团队周会              │  ← 标题，14px，加粗
-│  📅 今天 10:00-11:00  │  ← 时间
-│  📍 3楼会议室A         │  ← 地点（无地点时隐藏此行）
+│  Team weekly meeting  │  ← Title, 14px, bold
+│  📅 Today 10:00-11:00 │  ← Time
+│  📍 3F Meeting Room A  │  ← Location (row hidden if no location)
 │  ─────────────────── │
-│  讨论本周项目进展，      │  ← 描述（最多3行，超出截断）
-│  同步各组阻塞问题。      │
+│  Discuss this week's   │  ← Description (max 3 lines, truncated beyond)
+│  project progress,     │
+│  sync blockers.        │
 └──────────────────────┘
 ```
 
-| 元素 | 规格 |
+| Element | Specification |
 |------|------|
-| 浮层宽度 | 200 px |
-| 圆角半径 | 8 px |
-| 出现延迟 | 200 ms（避免快速划过时闪烁） |
-| 消失延迟 | 0 ms（鼠标移出立即消失） |
-| 阴影 | 同面板阴影样式 |
-| 背景 | 同面板背景色 |
-| 最大高度 | 180 px（超出截断） |
+| Overlay width | 200 px |
+| Corner radius | 8 px |
+| Show delay | 200 ms (avoids flicker when moving quickly across items) |
+| Hide delay | 0 ms (disappears immediately when the mouse leaves) |
+| Shadow | Same style as the panel shadow |
+| Background | Same as the panel background color |
+| Max height | 180 px (truncated beyond) |
 
 ---
 
-## 7. 开发阶段规划
+## 7. Development Phase Plan
 
-### 第一阶段：框架搭建（1~2 天）
+### Phase 1: Framework Setup (1–2 days)
 
-- [ ] 创建 WPF 项目，配置 .csproj 发布参数（含 CsWinRT）
-- [ ] 集成 Hardcodet.NotifyIcon.Wpf，实现托盘图标显示
-- [ ] 实现弹出窗口基础框架（无内容，验证弹出/收起/定位逻辑）
-- [ ] 实现失焦自动关闭
-- [ ] 实现动态托盘图标（显示今日日期数字，多 DPI 分辨率支持）
+- [ ] Create the WPF project, configure .csproj publish parameters (including CsWinRT)
+- [ ] Integrate Hardcodet.NotifyIcon.Wpf, implement tray icon display
+- [ ] Implement the basic popup window framework (no content; verify popup/collapse/positioning logic)
+- [ ] Implement auto-close on focus loss
+- [ ] Implement the dynamic tray icon (shows today's date number, multi-DPI resolution support)
 
-### 第二阶段：日历 UI（2~3 天）
+### Phase 2: Calendar UI (2–3 days)
 
-- [ ] 实现月历控件（纯 UI，使用硬编码数据）
-- [ ] 实现月份切换（上一月 / 下一月）
-- [ ] 今日高亮样式
-- [ ] 其他月日期灰显样式
-- [ ] 农历日期显示（集成 LunarCalendarHelper）
-- [ ] 接入 CalendarViewModel，数据驱动 UI
+- [ ] Implement the month calendar control (pure UI, hardcoded data)
+- [ ] Implement month switching (previous / next month)
+- [ ] Today highlight style
+- [ ] Grayed-out style for dates outside the current month
+- [ ] Lunar date display (integrate LunarCalendarHelper)
+- [ ] Wire in CalendarViewModel, data-driven UI
 
-### 第三阶段：事件接入（1~2 天）
+### Phase 3: Event Integration (1–2 days)
 
-- [ ] 实现 MockCalendarService（模拟数据，便于 UI 调试）
-- [ ] 实现 WindowsCalendarService（接入真实 Windows 日历 API）
-- [ ] 实现错误处理与降级（权限拒绝、API 不可用等）
-- [ ] 事件点标记渲染（有事件的日期底部圆点）
-- [ ] 近期事件列表渲染（事件名、时间、颜色条）
-- [ ] 实现事件悬停详情浮层（EventDetailPopup）
+- [ ] Implement MockCalendarService (mock data for UI debugging)
+- [ ] Implement WindowsCalendarService (integrate the real Windows Calendar API)
+- [ ] Implement error handling and degradation (permission denied, API unavailable, etc.)
+- [ ] Event dot marker rendering (dots at the bottom of dates that have events)
+- [ ] Upcoming events list rendering (event name, time, color bar)
+- [ ] Implement the event hover detail overlay (EventDetailPopup)
 
-### 第四阶段：体验完善（1~2 天）
+### Phase 4: Experience Polish (1–2 days)
 
-- [ ] 深色 / 浅色主题自动跟随系统
-- [ ] 开机自启动开关（右键托盘菜单）
-- [ ] 多显示器任务栏定位兼容
-- [ ] 弹出动画（FadeIn，100ms）
-- [ ] 右键托盘菜单（关于、退出）
+- [ ] Dark / light theme auto-follows the system
+- [ ] Launch-at-startup toggle (right-click tray menu)
+- [ ] Multi-monitor taskbar positioning compatibility
+- [ ] Popup animation (FadeIn, 100 ms)
+- [ ] Right-click tray menu (About, Exit)
 
-### 第五阶段：发布准备（0.5~1 天）
+### Phase 5: Release Preparation (0.5–1 day)
 
-- [ ] 配置 Self-contained + Trim 发布
-- [ ] 测试单文件运行（无 .NET 环境的干净虚拟机）
-- [ ] 验证 CsWinRT + Trim 兼容性（确保 WinRT API 正常工作）
-- [ ] 编写 README
-- [ ] 打包为 ZIP
+- [ ] Configure Self-contained + Trim publish
+- [ ] Test single-file execution (clean VM without .NET installed)
+- [ ] Verify CsWinRT + Trim compatibility (ensure WinRT APIs work)
+- [ ] Write the README
+- [ ] Package as ZIP
 
 ---
 
-## 8. 发布方案
+## 8. Release Plan
 
-### 8.1 发布命令
+### 8.1 Publish Command
 
 ```bat
 :: publish.bat
@@ -643,108 +645,108 @@ dotnet publish WinCal.csproj ^
   -o ./dist
 ```
 
-### 8.2 预期产物
+### 8.2 Expected Output
 
 ```
 dist/
-├── WinCal.exe          ← 单文件，约 25~40 MB
-└── WinCal.pdb          ← 调试符号，发布时可删除
+├── WinCal.exe          ← Single file, approx. 25–40 MB
+└── WinCal.pdb          ← Debug symbols, can be deleted for release
 ```
 
-> **体积对比**：
-> | 依赖方案 | 预期体积 |
+> **Size comparison**:
+> | Dependency approach | Expected size |
 > |---------|---------|
-> | WindowsAppSDK（原方案） | 35~55 MB |
-> | CsWinRT（当前方案） | 25~40 MB |
-> | 减少 | **约 10~15 MB** |
+> | WindowsAppSDK (original approach) | 35–55 MB |
+> | CsWinRT (current approach) | 25–40 MB |
+> | Reduction | **approx. 10–15 MB** |
 
-### 8.3 分发方式对比
+### 8.3 Distribution Method Comparison
 
-| 方式 | 优点 | 缺点 | 适用场景 |
+| Method | Pros | Cons | Use case |
 |------|------|------|---------|
-| 直接分发 .exe | 最简单，解压即用 | 部分杀软误报 | 自用、小范围分享 |
-| ZIP 压缩包 | 体积减小约 40% | 需手动解压 | GitHub Release |
-| MSIX 安装包 | 微软签名，无误报，支持自动更新 | 需开发者证书（约 ¥800/年） | 正式发布、上架商店 |
+| Distribute the .exe directly | Simplest, unzip and run | Some antivirus false positives | Personal use, small-circle sharing |
+| ZIP archive | About 40% smaller | Requires manual extraction | GitHub Release |
+| MSIX installer | Microsoft-signed, no false positives, supports auto-update | Requires a developer certificate (approx. ¥800/year) | Formal release, store listing |
 
-> **推荐**：使用 ZIP 分发，成熟后申请 MSIX 证书正式发布。
+> **Recommendation**: distribute as ZIP, and apply for an MSIX certificate for formal release once mature.
 
 ---
 
-## 9. 代码量与工作量估算
+## 9. Code Size and Effort Estimate
 
-### 9.1 代码量
+### 9.1 Code Size
 
-| 模块 | 文件类型 | 估算行数 |
+| Module | File type | Estimated lines |
 |------|---------|---------|
-| 托盘 + 弹窗触发逻辑 | C# | 120 行 |
-| 弹出窗口定位与动画 | C# | 80 行 |
-| CalendarViewModel | C# | 150 行 |
-| EventListViewModel | C# | 80 行 |
-| WindowsCalendarService | C# | 120 行 |
-| LunarCalendarHelper | C# | 80 行 |
-| StartupHelper | C# | 50 行 |
-| TrayIconGenerator | C# | 70 行 |
-| PopupWindow UI | XAML | 80 行 |
-| MonthCalendar 控件 | XAML | 130 行 |
-| DayCell 控件（含农历显示） | XAML | 80 行 |
-| EventItem 控件 | XAML | 50 行 |
-| EventDetailPopup 控件 | XAML | 60 行 |
-| 主题资源字典 | XAML | 90 行 |
-| 单元测试 | C# | 150 行 |
-| **合计** | | **约 1,300 行** |
+| Tray + popup trigger logic | C# | 120 lines |
+| Popup window positioning and animation | C# | 80 lines |
+| CalendarViewModel | C# | 150 lines |
+| EventListViewModel | C# | 80 lines |
+| WindowsCalendarService | C# | 120 lines |
+| LunarCalendarHelper | C# | 80 lines |
+| StartupHelper | C# | 50 lines |
+| TrayIconGenerator | C# | 70 lines |
+| PopupWindow UI | XAML | 80 lines |
+| MonthCalendar control | XAML | 130 lines |
+| DayCell control (including lunar display) | XAML | 80 lines |
+| EventItem control | XAML | 50 lines |
+| EventDetailPopup control | XAML | 60 lines |
+| Theme resource dictionaries | XAML | 90 lines |
+| Unit tests | C# | 150 lines |
+| **Total** | | **approx. 1,300 lines** |
 
-### 9.2 工作量（个人独立开发）
+### 9.2 Effort (solo development)
 
-| 阶段 | 工作天数 |
+| Phase | Working days |
 |------|---------|
-| 框架搭建 | 1~2 天 |
-| 日历 UI（含农历） | 2~3 天 |
-| 事件接入（含错误处理） | 1~2 天 |
-| 体验完善 | 1~2 天 |
-| 发布准备 | 0.5~1 天 |
-| **合计** | **6~10 天** |
+| Framework setup | 1–2 days |
+| Calendar UI (including lunar) | 2–3 days |
+| Event integration (including error handling) | 1–2 days |
+| Experience polish | 1–2 days |
+| Release preparation | 0.5–1 day |
+| **Total** | **6–10 days** |
 
 ---
 
-## 10. 依赖与环境
+## 10. Dependencies and Environment
 
-### 10.1 开发环境
+### 10.1 Development Environment
 
-| 工具 | 版本要求 |
+| Tool | Version requirement |
 |------|---------|
-| .NET SDK | 8.0 或以上 |
-| Visual Studio | 2022（推荐）或 VS Code + C# Dev Kit |
-| Windows | 11（目标平台，建议同平台开发） |
+| .NET SDK | 8.0 or later |
+| Visual Studio | 2022 (recommended) or VS Code + C# Dev Kit |
+| Windows | 11 (target platform; developing on the same platform recommended) |
 
-### 10.2 运行环境（用户侧）
+### 10.2 Runtime Environment (user side)
 
-| 项目 | 要求 |
-|------|------|
-| 操作系统 | Windows 10 1903+ / Windows 11 |
-| .NET 运行时 | 无需安装（Self-contained 已内置） |
-| 权限 | 普通用户权限即可（注册表写入用当前用户 Hive） |
-| 磁盘空间 | 约 50 MB |
+| Item | Requirement |
+|------|---------|
+| Operating system | Windows 10 1903+ / Windows 11 |
+| .NET runtime | Not required (bundled via Self-contained) |
+| Permissions | Standard user permissions suffice (registry writes use the current-user hive) |
+| Disk space | Approx. 50 MB |
 
-### 10.3 访问 Windows 日历 API
+### 10.3 Accessing the Windows Calendar API
 
-本应用使用 CsWinRT 投影层访问 `Windows.ApplicationModel.Appointments` 命名空间：
+This app uses the CsWinRT projection layer to access the `Windows.ApplicationModel.Appointments` namespace:
 
-**非打包 Win32 应用的特殊处理**：
+**Special handling for non-packaged Win32 apps**:
 
-1. 无需 `Package.appxmanifest` 文件，权限通过代码运行时申请
-2. 首次调用 `AppointmentManager.RequestStoreAsync` 时系统自动弹出权限对话框
-3. 用户授权后权限持久化，后续调用无需再次授权
-4. 权限可通过 **Windows 设置 → 隐私和安全 → 日历** 管理
+1. No `Package.appxmanifest` file is needed; permissions are requested at runtime in code
+2. On the first call to `AppointmentManager.RequestStoreAsync`, the system automatically shows a permission dialog
+3. Once the user authorizes, permission persists; subsequent calls need no re-authorization
+4. Permission can be managed via **Windows Settings → Privacy & security → Calendar**
 
 ```csharp
-// 启动时检查日历可用性（可选，友好提示）
+// Check calendar availability at startup (optional, for a friendly prompt)
 public static bool IsCalendarApiSupported()
 {
-    // Windows 10 1903 (build 18362) 及以上支持
+    // Supported on Windows 10 1903 (build 18362) and above
     return Environment.OSVersion.Version >= new Version(10, 0, 18362);
 }
 ```
 
 ---
 
-*文档版本：v1.1 | 最后更新：2026 年 5 月*
+*Document version: v1.1 | Last updated: May 2026*
