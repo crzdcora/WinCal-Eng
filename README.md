@@ -1,104 +1,105 @@
-# WinminiCal — Windows 任务栏日历
+# WinminiCal — Windows Taskbar Calendar
 
-> 一款轻量、优雅的 Windows 11 任务栏日历工具，灵感来自 macOS 平台的 Itsycal，支持显示事件列表
+> A lightweight, elegant Windows 11 taskbar calendar tool, inspired by Itsycal on macOS, with event list support.
 
-## 截图
+## Screenshots
 
-![miniCal](https://github.com/ha0719/WinCal/blob/main/screenshot.jpeg "软件预览")
+![miniCal](https://github.com/ha0719/WinCal/blob/main/screenshot.jpeg "App preview")
 
+## Features
 
-## 功能特性
+- 🗓️ **System tray calendar** — Click the taskbar clock area to pop up the month calendar panel
+- 🔁 **System calendar replacement** — Automatically intercepts the native Windows calendar popup and replaces it with the WinCal panel
+- 📌 **Event display** — Dates with events show colored dots; upcoming events are listed below the panel
+- 🔍 **Event details** — Hover over an event item to show details on the left (title, time, location, description)
+- 🌐 **ICS subscription** — Supports remote .ics calendar subscriptions (Google Calendar, Outlook, etc.)
+- 🎨 **Theme following** — Dark / light theme automatically follows the system
+- ⚙️ **Rich settings** — Week start day, upcoming events range, font size, time format, etc.
 
-- 🗓️ **系统托盘日历** — 点击任务栏时间区域即可弹出月历面板
-- 🔁 **系统日历替换** — 自动拦截 Windows 原生日历弹窗，替换为 WinCal 面板
-- 📅 **农历显示** — 每个日期格子下方显示农历日期
-- 📌 **事件展示** — 有事件的日期显示彩色圆点，面板下方列出近期日程
-- 🔍 **事件详情** — 鼠标悬停事件项，左侧弹出详情（标题、时间、地点、描述）
-- 🌐 **ICS 订阅** — 支持远程 .ics 日历订阅（Google Calendar、Outlook 等）
-- 🎨 **主题跟随** — 深色 / 浅色主题自动跟随系统
-- ⚙️ **丰富设置** — 周起始日、近期事件天数、字体大小、时间格式等
+- 📅 **Lunar calendar display** — Shows the lunar date below each date cell. (Removed on this version, can be re-enabled by modifying \Views\Controls\DayCell.xaml.cs at line 67)
 
-订阅日历可以参考：https://yangh9.github.io/ChinaCalendar/
+For calendar subscriptions, see: https://yangh9.github.io/ChinaCalendar/
 
-## 技术栈
+## Tech Stack
 
-| 技术 | 说明 |
+| Technology | Description |
 |------|------|
-| C# 12 + .NET 8 | 主开发语言和运行时 |
-| WPF | UI 框架，矢量渲染 + 自定义控件 |
-| MVVM 架构 | CommunityToolkit.Mvvm |
-| Hardcodet.NotifyIcon.Wpf | 系统托盘图标 |
-| Ical.Net | ICS 日历文件解析 |
-| SetWinEventHook | 系统日历窗口拦截 |
+| C# 12 + .NET 8 | Main development language and runtime |
+| WPF | UI framework, vector rendering + custom controls |
+| MVVM architecture | CommunityToolkit.Mvvm |
+| Hardcodet.NotifyIcon.Wpf | System tray icon |
+| Ical.Net | ICS calendar file parsing |
+| SetWinEventHook | System calendar window interception |
 
-## 项目结构
+## Project Structure
 
 ```
 WinCal/
-├── App.xaml / App.xaml.cs          # 应用入口，托盘图标，拦截器
-├── WinCal.csproj                   # 项目配置
+├── App.xaml / App.xaml.cs          # Application entry, tray icon, interceptor
+├── WinCal.csproj                   # Project configuration
 │
-├── Core/                           # 核心层
-│   ├── Models/                     #   数据模型（CalendarEvent, CalendarDay）
-│   ├── Services/                   #   日历服务（ICS、聚合、模拟、设置持久化）
-│   └── Helpers/                    #   工具类（定位、主题、农历、拦截器等）
+├── Core/                           # Core layer
+│   ├── Models/                     #   Data models (CalendarEvent, CalendarDay)
+│   ├── Services/                   #   Calendar services (ICS, aggregation, mock, settings persistence)
+│   └── Helpers/                    #   Helper classes (positioning, theme, lunar calendar, interceptor, etc.)
 │
-├── ViewModels/                     # ViewModel 层
-│   ├── CalendarViewModel.cs        #   日历主逻辑
-│   └── EventListViewModel.cs       #   事件列表逻辑
+├── ViewModels/                     # ViewModel layer
+│   ├── CalendarViewModel.cs        #   Main calendar logic
+│   └── EventListViewModel.cs       #   Event list logic
 │
-├── Views/                          # 视图层
-│   ├── PopupWindow.xaml            #   弹出日历主窗口
-│   ├── SettingsWindow.xaml         #   设置窗口
-│   ├── EventDetailWindow.xaml      #   事件详情浮层
-│   ├── Controls/                   #   自定义控件（月历、日期格子、事件项）
-│   └── Themes/                     #   主题资源（Light.xaml, Dark.xaml）
+├── Views/                          # View layer
+│   ├── PopupWindow.xaml            #   Main calendar popup window
+│   ├── SettingsWindow.xaml         #   Settings window
+│   ├── EventDetailWindow.xaml      #   Event detail overlay
+│   ├── Controls/                   #   Custom controls (month calendar, date cell, event item)
+│   └── Themes/                     #   Theme resources (Light.xaml, Dark.xaml)
 │
-├── publish.bat                     # 一键发布脚本
-├── build.bat                       # 开发构建脚本（暂停查看输出）
-└── build_nopause.bat               # 开发构建脚本（不暂停）
+├── publish.bat                     # One-click publish script
+├── build.bat                       # Development build script (pauses to show output)
+└── build_nopause.bat               # Development build script (no pause)
 ```
 
-## 构建与运行
+## Build and Run
 
-### 前置要求
+### Prerequisites
 
 - .NET 8 SDK
-- Windows 10 1903+ 或 Windows 11
-- Visual Studio 2022 或 VS Code + C# Dev Kit
+- Windows 10 1903+ or Windows 11
+- Visual Studio 2022 or VS Code + C# Dev Kit
 
-### 开发调试
+### Development / Debug
 
 ```bat
 build.bat
 ```
 
-### 发布单文件
+### Publish Single File
 
 ```bat
 publish.bat
 ```
 
-产物：`dist/WinCal.exe`（单文件，约 50-70 MB，无需安装 .NET 运行时）
+Output: `dist/WinCal.exe` (single file, approx. 50–70 MB, no .NET runtime installation required)
 
-## 配置
+## Configuration
 
-设置文件位于 `%LOCALAPPDATA%\WinCal\settings.json`，支持：
+The settings file is located at `%LOCALAPPDATA%\WinCal\settings.json` and supports:
 
-- 界面主题（深色 / 浅色 / 跟随系统）
-- 字体大小（5 档）
-- 开机自启动
-- 日历数据源（系统邮箱 / ICS URL）
-- 周起始日（周日 / 周一）
-- 近期事件天数（1 / 3 / 7 天）
-- 农历显示开关
-- ICS 刷新频率（15 分钟 / 30 分钟 / 1 小时）
-- 时间显示格式（12 小时 / 24 小时 / 跟随系统）
+- UI theme (Dark / Light / Follow system)
+- Font size (5 levels)
+- Launch at startup
+- Calendar data source (System mailbox / ICS URL)
+- Week start day (Sunday / Monday)
+- Upcoming events range (1 / 3 / 7 days)
+- ICS refresh interval (15 minutes / 30 minutes / 1 hour)
+- Time display format (12-hour / 24-hour / Follow system)
 
-## 开发文档
+- Lunar calendar display toggle - Toggle wasn't found in settings.json, so feature was commented out in source.
 
-- [产品与开发方案](WinCal_产品与开发方案.md)
-- [开发进度记录](PROGRESS.md)
+## Development Docs
+
+- [Product and Development Plan](WinCal_产品与开发方案.md)
+- [Development Progress Log](PROGRESS.md)
 
 ## License
 
