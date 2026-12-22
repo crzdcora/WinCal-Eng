@@ -16,7 +16,8 @@
 - 🎨 **Theme following** — Dark / light theme automatically follows the system
 - ⚙️ **Rich settings** — Week start day, upcoming events range, font size, time format, etc.
 
-- 📅 **Lunar calendar display** — Shows the lunar date below each date cell. (Removed on this version, can be re-enabled by modifying \Views\Controls\DayCell.xaml.cs at line 67)
+- 📅 **Lunar calendar display** — Shows the lunar date below each date cell.  
+&nbsp;(Removed on this fork, can be re-enabled by modifying \Views\Controls\DayCell.xaml.cs at line 67)
 
 For calendar subscriptions, see: https://yangh9.github.io/ChinaCalendar/
 
@@ -94,7 +95,8 @@ The settings file is located at `%LOCALAPPDATA%\WinCal\settings.json` and suppor
 - ICS refresh interval (15 minutes / 30 minutes / 1 hour)
 - Time display format (12-hour / 24-hour / Follow system)
 
-- Lunar calendar display toggle - Toggle wasn't found in settings.json, so feature was commented out in source.
+- Lunar calendar display toggle  
+&nbsp; (Toggle wasn't found in settings.json, so feature was commented out in source)
 
 ## Development Docs
 
