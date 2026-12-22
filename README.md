@@ -4,7 +4,7 @@
 
 ## Screenshots
 
-![miniCal](https://github.com/ha0719/WinCal/blob/main/screenshot.jpeg "App preview")
+![miniCal](https://github.com/crzdcora/WinCal-Eng/blob/main/screenshot.jpg "App preview")
 
 ## Features
 
